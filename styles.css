@@ -1,0 +1,179 @@
+/* Estilos mobile-first para la interfaz de GeoPWA. */
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #163332;
+  background: #f0fdfa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.app {
+  width: min(100% - 2rem, 920px);
+  margin: 0 auto;
+  padding: 1.5rem 0 2rem;
+}
+
+.encabezado {
+  margin-bottom: 1.25rem;
+}
+
+.etiqueta {
+  margin: 0 0 0.25rem;
+  color: #0d9488;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.8rem, 7vw, 2.5rem);
+}
+
+.introduccion {
+  margin-bottom: 0;
+  color: #526766;
+}
+
+.panel {
+  padding: 1.1rem;
+  border: 1px solid #ccfbf1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(15 118 110 / 7%);
+}
+
+h2 {
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+}
+
+.coordenadas {
+  margin-bottom: 0.45rem;
+  color: #115e59;
+  font-size: 1.05rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mensaje,
+.detalle-destino {
+  margin-bottom: 0.9rem;
+  color: #526766;
+  font-size: 0.92rem;
+}
+
+.mensaje.error {
+  color: #b42318;
+}
+
+.mensaje.exito {
+  color: #087443;
+  font-weight: 700;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.boton {
+  min-height: 2.8rem;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.boton:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.boton:focus-visible {
+  outline: 3px solid #99f6e4;
+  outline-offset: 2px;
+}
+
+.boton-principal {
+  color: #fff;
+  background: #0d9488;
+}
+
+.boton-principal:hover:not(:disabled) {
+  background: #0f766e;
+}
+
+.boton-secundario {
+  border-color: #99f6e4;
+  color: #115e59;
+  background: #f0fdfa;
+}
+
+.boton-secundario:hover:not(:disabled) {
+  background: #ccfbf1;
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.52;
+}
+
+.detalle-destino {
+  margin: 0.9rem 0 0;
+}
+
+.mapa-seccion {
+  margin-top: 1rem;
+  overflow: hidden;
+  border: 1px solid #ccfbf1;
+  border-radius: 1rem;
+  background: #d7e5e3;
+}
+
+#mapa {
+  width: 100%;
+  height: 60vh;
+  min-height: 320px;
+  max-height: 620px;
+}
+
+footer {
+  padding: 1rem 0 0;
+  color: #526766;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .app {
+    padding-top: 2rem;
+  }
+
+  .panel {
+    padding: 1.35rem;
+  }
+}
