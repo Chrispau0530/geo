@@ -1,5 +1,5 @@
 // Caché mínimo de la interfaz para que el cascarón cargue sin conexión.
-const CACHE_NAME = 'geopwa-v3';
+const CACHE_NAME = 'geopwa-v4';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon-192.png'];
 
 self.addEventListener('install', function (event) {
