@@ -129,8 +129,39 @@
       mostrarMensaje('Este navegador no es compatible con la geolocalización.', 'error');
       return false;
     }
+    if (!window.isSecureContext) {
+      mostrarMensaje('La ubicación requiere abrir la aplicación por HTTPS. En una red local usa localhost o HTTPS.', 'error');
+      return false;
+    }
     return true;
   }
+
+  function crearMapaInicial() {
+    if (!window.L) {
+      return;
+    }
+
+    if (!mapa) {
+      mapa = L.map('mapa').setView([DESTINO.lat, DESTINO.lng], 15);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(mapa);
+      L.marker([DESTINO.lat, DESTINO.lng])
+        .addTo(mapa)
+        .bindPopup(DESTINO.nombre);
+    }
+
+    window.setTimeout(function () {
+      mapa.invalidateSize();
+    }, 100);
+  }
+
+  crearMapaInicial();
+  window.addEventListener('resize', function () {
+    if (mapa) {
+      mapa.invalidateSize();
+    }
+  });
 
   botonUbicar.addEventListener('click', function () {
     if (!comprobarSoporte()) {
