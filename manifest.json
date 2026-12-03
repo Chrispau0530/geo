@@ -1,15 +1,18 @@
 {
+  "id": "./",
   "name": "GeoPWA UTXJ",
   "short_name": "GeoPWA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "theme_color": "#0d9488",
+  "background_color": "#05080f",
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
